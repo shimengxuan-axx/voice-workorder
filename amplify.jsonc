@@ -1,0 +1,10 @@
+{
+  // AWS Amplify Gen 3 (new Amplify). Plain HTML site: nothing to build,
+  // only public/ is published. Deploy: aws amplifygen3 deploy
+  "name": "voice-workorder",
+  "deploy": {
+    "install": "true",
+    "build": "true",
+    "output_directory": "public"
+  }
+}
