@@ -1,0 +1,40 @@
+# AWS Agent Toolkit proof — Amplify Your Ideas
+Date: 2026-12-28T14:12:22+08:00
+
+$ aws --version
+aws-cli/2.44.8 Python/3.14.10 Linux/7.0.0-58-generic exe/x86_64.ubuntu.24
+
+$ aws agent-toolkit add-skill --skill-name aws-amplify
+
+aws: [ERROR]: An error occurred (ParamValidation): No supported AI coding agents found.
+exit=252
+
+$ aws agent-toolkit list-installed-skills
+{
+    "skills": []
+}
+
+exit=0
+
+$ aws agent-toolkit add-skill --skill-name aws-amplify --agent claude-code --region us-east-1 --no-sign-request
+  Installed aws-amplify (v3) to Claude Code — ~/.claude/skills.
+exit=0
+
+$ aws agent-toolkit list-installed-skills
+{
+    "skills": [
+        {
+            "agent": "Claude Code",
+            "name": "aws-amplify",
+            "path": "/home/hatch/.claude/skills/aws-amplify/SKILL.md"
+        }
+    ]
+}
+
+
+Applied after install (2026-12-28): read aws-amplify v3 SKILL.md +
+references/getting-started.md + references/core-app.md. Per skill:
+plain HTML site -> served files moved to public/, Gen2 amplify.yml
+replaced with Gen3 amplify.jsonc (no-op build, output_directory
+public), .gitignore += /.amplify/ .secrets/ amplify.local.json.
+Tests re-run: 10 passed, 0 failed.
