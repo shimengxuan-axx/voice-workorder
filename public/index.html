@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>听得懂的工单 · 语音 AI 调度员</title>
+<meta name="description" content="不用装 App、不用填表单：说一句话，AI 追问缺失信息，自动生成可派单、可追踪的结构化工单。">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="hero">
+  <div class="hero-inner">
+    <p class="eyebrow">语音 AI 调度员 · 原型演示</p>
+    <h1>听得懂的工单</h1>
+    <p class="subtitle" lang="en">Voice-first AI dispatcher: speak a request, the AI asks only for missing fields (never invents them), and produces a dispatchable, trackable work order.</p>
+    <p class="subtitle">不用装 App、不用填表单。把报修、预约、设备故障说出来，
+      AI 只追问缺失的关键信息，绝不编造，然后生成可派单、可追踪的结构化工单。</p>
+    <div class="scenarios">
+      <span class="scenarios-label">一键试试：</span>
+      <button class="chip" data-scenario="leak">💧 厨房漏水漫到客厅</button>
+      <button class="chip" data-scenario="machine">🏭 车间机器报警停机</button>
+      <button class="chip" data-scenario="booking">📅 预约保养（没留电话）</button>
+    </div>
+  </div>
+</header>
+
+<main class="layout">
+  <section class="panel chat-panel" aria-label="对话">
+    <h2>对话</h2>
+    <div id="chat" class="chat" aria-live="polite"></div>
+    <form id="composer" class="composer">
+      <button type="button" id="mic" class="mic" title="语音输入" aria-label="语音输入">🎙️</button>
+      <input id="input" type="text" autocomplete="off"
+             placeholder="说说您的问题，比如：我家厨房水管漏了…">
+      <button type="submit" class="send">发送</button>
+    </form>
+    <p id="voice-hint" class="hint"></p>
+    <button type="button" id="reset" class="ghost">重新开始一单</button>
+  </section>
+
+  <section class="panel" aria-label="工单">
+    <h2>当前工单</h2>
+    <div id="order-card" class="order-card empty">
+      <p class="placeholder">还没有工单。说出您的问题后，这里会实时生成结构化工单；
+        缺失的字段会标为「待确认」，AI 会在对话里追问，不会替您编。</p>
+    </div>
+    <h2 class="list-title">工单列表 <button type="button" id="export" class="ghost">导出 JSON</button></h2>
+    <div id="order-list" class="order-list">
+      <p class="placeholder">暂无已生成的工单。</p>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <p>原型说明：字段抽取为规则基线（接口可替换为大模型调用），校验与追问逻辑保证电话、地点、时间等关键字段不被编造。工单保存在浏览器本地存储中，可导出 JSON。</p>
+</footer>
+
+<script src="extractor.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
